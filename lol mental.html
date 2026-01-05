@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoL Mental Sağlığın Ne Seviyede</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    margin: 0;
+    padding: 0;
+    color: #fff;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .question {
+    margin-bottom: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .question p {
+    margin: 0 0 0.5rem 0;
+    font-weight: bold;
+  }
+
+  .answers button {
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+  .answers button:hover {
+    background: rgba(255,255,255,0.4);
+  }
+
+  #submitBtn {
+    margin-top: 1rem;
+    background: #00c853;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  #result {
+    margin-top: 2rem;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>LoL Mental Sağlığın Ne Seviyede</h1>
+    
+    <div id="quiz"></div>
+    <button id="submitBtn">Sonucu Göster</button>
+    <div id="result"></div>
+  </div>
+
+<script>
+const questions = [
+  {
+    q: "1. Supportun en az 3 kere Kill çaldı, ne yaparsın?",
+    a: [
+      { text: "O da eğlensin, lafı olmaz derim.", score: 0 },
+      { text: "İsteyerek yapmamıştır derim.", score: -1 },
+      { text: "Flame atarım.", score: -5 },
+      { text: "Direkt Afk kalırım.", score: -10 }
+    ]
+  },
+  {
+    q: "2. Rakibine en az 3 kere öldün, bu durumda ne yaparsın?",
+    a: [
+      { text: "Artık kule altı kalır ölmemeye dikkat ederim.", score: 0 },
+      { text: "Roam denerim.", score: -1 },
+      { text: "15 ff yazar, denemeye devam ederim.", score: -5 },
+      { text: "Jungle Diff yazarım.", score: -10 }
+    ]
+  },
+  {
+    q: "3. Oyunu Neden Oynuyorsun?",
+    a: [
+      { text: "Eğlenmek için...", score: 0 },
+      { text: "Oyunu Kazanmak için/Derece yükselmek için...", score: -3 },
+      { text: "İyi bir KDA için...", score: -6 },
+      { text: "Toksiklik yapmak için...", score: -10 }
+    ]
+  },
+  {
+    q: "4. DK 10'a doğru ard arda takımının öldüğü bildirimleri geliyor. Ne yaparsın?",
+    a: [
+      { text: "Bu bir şey ifade etmez. Denemeye devam!", score: 0 },
+      { text: "Kompumuz iyiyse oynamaya devam ederim.", score: -1 },
+      { text: "Surrender başlatırım.", score: -4 },
+      { text: "Bütün takıma söverim.", score: -10 }
+    ]
+  },
+  {
+    q: "5. Rakibi kudurtmanın en iyi yolu nedir?",
+    a: [
+      { text: "Oyunu kazanmak.", score: 0 },
+      { text: "İlgili kişiyi siyah ekrandan çıkarmamak.", score: -3 },
+      { text: "Hayatsız olduğuna dair flameler atmak.", score: -6 },
+      { text: "Tüm değerlerine sövmek.", score: -10 }
+    ]
+  },
+  {
+    q: "6. Oyuna sürekli gelen değişikliklere karşı bakış açın nedir?",
+    a: [
+      { text: "Bence bu tarz değişiklikler hep gelmeli.", score: 0 },
+      { text: "Değişim iyidir ama fazlası soğutur.", score: -2 },
+      { text: "Yeni gelen değişiklikleri beğenmedim.", score: -5 },
+      { text: "Yapacağınız işin...", score: -10 }
+    ]
+  },
+  {
+    q: "7. Eşleştirme sisteminin sorunu sence nedir?",
+    a: [
+      { text: "Bir sorun yok bence.", score: 0 },
+      { text: "Oyuncular kötü ise sistem ne yapsın?", score: -1 },
+      { text: "Her şeyin şansa bağlı olması.", score: -3 },
+      { text: "Biraz kötü maçlar geçirince sistem seni kayırıyor (Elo hell).", score: -10 }
+    ]
+  },
+  {
+    q: "8. Oyunu bitirirken ne yaparsın?",
+    a: [
+      { text: "GG yazarım.", score: 0 },
+      { text: "Seri Alt+F4", score: -3 },
+      { text: "EZ, cerEZ, suarEZ, selena gomEZ...", score: -6 },
+      { text: "Rakibi baseden çıkarmadan maçı bitirmeyip işkence yaparım.", score: -10 }
+    ]
+  },
+  {
+    q: "9. En çok vakit geçirdiğin Lig ne?",
+    a: [
+      { text: "GM, Challenger", score: 0 },
+      { text: "Elmas, Master", score: -3 },
+      { text: "Demir, Bronz, Silver", score: -5 },
+      { text: "Gold, Plat, Zümrüt", score: -10 }
+    ]
+  },
+  {
+    q: "10. Yeni çıkan şampiyonlara bakış açın nedir?",
+    a: [
+      { text: "Ben beğeniyorum", score: 0 },
+      { text: "Sadece birkaç tanesi iyi", score: -2 },
+      { text: "Gereksiz güçlü ve basit", score: -7 },
+      { text: "Çıkaracağınız şampiyonun...", score: -10 }
+    ]
+  }
+];
+
+// Quiz oluştur
+const quizDiv = document.getElementById('quiz');
+questions.forEach((q, idx) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<p>${q.q}</p>`;
+  const answersDiv = document.createElement('div');
+  answersDiv.className = 'answers';
+  q.a.forEach((ans, aidx) => {
+    const btn = document.createElement('button');
+    btn.innerText = ans.text;
+    btn.dataset.score = ans.score;
+    btn.onclick = () => {
+      // Seçilen cevabı kaydet
+      div.querySelectorAll('button').forEach(b=>b.style.border='');
+      btn.style.border = '2px solid yellow';
+      div.dataset.selectedScore = ans.score;
+    }
+    answersDiv.appendChild(btn);
+  });
+  div.appendChild(answersDiv);
+  quizDiv.appendChild(div);
+});
+
+// Sonucu hesapla
+document.getElementById('submitBtn').onclick = () => {
+  let totalScore = 0;
+  let answeredAll = true;
+  document.querySelectorAll('.question').forEach(qDiv => {
+    if(!qDiv.dataset.selectedScore) answeredAll = false;
+    totalScore += parseInt(qDiv.dataset.selectedScore || 0);
+  });
+  if(!answeredAll) {
+    alert("Lütfen tüm soruları cevapla!");
+    return;
+  }
+
+  // Yüzde hesaplama
+  let percentage = 100 + totalScore; // totalScore negatif
+  if(percentage>100) percentage=100;
+  if(percentage<0) percentage=0;
+
+  // Renk belirleme
+  let bgColor = '';
+  if(percentage>=80) bgColor = '#00ff00';
+  else if(percentage>=60) bgColor = '#ffff00';
+  else if(percentage>=40) bgColor = '#ffa500';
+  else bgColor = '#ff0000';
+
+  // Sonuç metinleri
+  let resultText = '';
+  if(percentage>=80) resultText = "%80-100 Yıkılmaz Mental - Nadir Bir Türsün, En sağlıklı Lol oyuncususun. Kolay Tilt olmazsın. Oyunu farkında olarak oynuyorsun. Yeni sezona hazırsın, bomba gibi giriş yapabilirsin.";
+  else if(percentage>=60) resultText = "%60-79 Sağlam mental - Bazen sinirlensende kontrol sende. Oyunu ciddiye alma seviyen mücadeleci ama aklı başında. Yeni sezonda bunun negatifliklerini kendi lehine kullanabilirsin. Dozunda Bir Hırs gibi...";
+  else if(percentage>=40) resultText = "%40-59 Düşük mental - Belki de lolün en çok rastlanan özelliklerine sahipsin. Oyundan bıksan da bırakamıyorsun. Biraz fazla ciddiye alsan da eğlendiğin şeyler var. Bu da denemeye değer duruyor. Yeni sezonda biraz ara verip nefes alarak iyi şeyler yapabileceğine inanıyorum.";
+  else resultText = "%0-39 Tehlikeli mental - Biraz rahatlaman lazım. Bazen çevrendekilerin de insan olduğunu hatırlaman gerekiyor. Bu kadar değişik hareketler yaparsan bir gün ban yiyeceksin. Yeni sezona biraz geç başlasan senin için daha iyi olur. En azından her şey yerine oturur. Belki de bireysel oyunlara yönelmek senin için daha iyi olabilir.";
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.background = bgColor;
+  resultDiv.innerHTML = `Mental Sağlık Yüzdesi: ${percentage}%<br><br>${resultText}`;
+  resultDiv.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
